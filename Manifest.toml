@@ -2,7 +2,7 @@
 
 julia_version = "1.12.7"
 manifest_format = "2.0"
-project_hash = "4ccdd8173f1ac3e3649df040071bd4b29a48390c"
+project_hash = "f726bfb7e7fa5a461f6734c647c32f1ee7938c46"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -959,6 +959,12 @@ weakdeps = ["SparseArrays"]
     [deps.OrdinaryDiffEqDifferentiation.extensions]
     OrdinaryDiffEqDifferentiationSparseArraysExt = "SparseArrays"
 
+[[deps.OrdinaryDiffEqLowOrderRK]]
+deps = ["DiffEqBase", "FastBroadcast", "LinearAlgebra", "MuladdMacro", "OrdinaryDiffEqCore", "RecursiveArrayTools", "Reexport", "SciMLBase"]
+git-tree-sha1 = "cb3519469adf13face1f11dde4d7c8cbdb881c5d"
+uuid = "1344f307-1e59-4825-a18e-ace9aa3fa4c6"
+version = "2.2.6"
+
 [[deps.OrdinaryDiffEqNonlinearSolve]]
 deps = ["ADTypes", "ArrayInterface", "CommonSolve", "ConstructionBase", "DiffEqBase", "FastBroadcast", "FastClosures", "ForwardDiff", "LinearAlgebra", "LinearSolve", "MuladdMacro", "NonlinearSolve", "NonlinearSolveBase", "OrdinaryDiffEqCore", "OrdinaryDiffEqDifferentiation", "PreallocationTools", "RecursiveArrayTools", "SciMLBase", "SciMLOperators", "SciMLPublic", "SimpleNonlinearSolve", "SparseArrays", "StaticArraysCore"]
 git-tree-sha1 = "19dcb7f30de00a97d4c4e39094f398eeca31080a"
@@ -1465,7 +1471,7 @@ uuid = "8e850b90-86db-534c-a0d3-1478176c7d93"
 version = "5.15.0+0"
 
 [[deps.main]]
-deps = ["Unitful", "UnitfulAstro"]
+deps = ["DifferentialEquations", "LinearAlgebra", "Unitful", "UnitfulAstro"]
 path = "."
 uuid = "8c213d06-1889-45e0-96e1-569b44dad1b2"
 version = "0.1.0"
