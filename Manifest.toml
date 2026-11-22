@@ -2,7 +2,7 @@
 
 julia_version = "1.12.7"
 manifest_format = "2.0"
-project_hash = "f726bfb7e7fa5a461f6734c647c32f1ee7938c46"
+project_hash = "84a7fcf9a15b0c1ab009fde296e35683fb96e5fd"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -988,6 +988,12 @@ git-tree-sha1 = "9e2bd5473cf2fb7c813f7c3f93a1f5a61b5a699a"
 uuid = "2d112036-d095-4a1e-ab9a-08536f3ecdbf"
 version = "2.9.8"
 
+[[deps.OrdinaryDiffEqSymplecticRK]]
+deps = ["DiffEqBase", "FastBroadcast", "MuladdMacro", "OrdinaryDiffEqCore", "RecursiveArrayTools", "Reexport", "SciMLBase"]
+git-tree-sha1 = "8562cd68f37a52cdd773f0de338ff511f9a37224"
+uuid = "fa646aed-7ef9-47eb-84c4-9443fc8cbfa8"
+version = "2.3.0"
+
 [[deps.OrdinaryDiffEqTsit5]]
 deps = ["CommonSolve", "DiffEqBase", "FastBroadcast", "LinearAlgebra", "MuladdMacro", "OrdinaryDiffEqCore", "PrecompileTools", "Preferences", "RecursiveArrayTools", "Reexport", "SciMLBase", "TruncatedStacktraces"]
 git-tree-sha1 = "371de3eb5985febd9d7babb0937520653f2b15ca"
@@ -1471,7 +1477,7 @@ uuid = "8e850b90-86db-534c-a0d3-1478176c7d93"
 version = "5.15.0+0"
 
 [[deps.main]]
-deps = ["DifferentialEquations", "LinearAlgebra", "Unitful", "UnitfulAstro"]
+deps = ["DifferentialEquations", "LinearAlgebra", "OrdinaryDiffEqLowOrderRK", "Unitful", "UnitfulAstro"]
 path = "."
 uuid = "8c213d06-1889-45e0-96e1-569b44dad1b2"
 version = "0.1.0"
