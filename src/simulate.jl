@@ -14,7 +14,7 @@ import Configurations
 
 const GRAVITATIONAL_CONSTANT = 6.67430e-11u"m^3/(kg * s^2)"
 
-const CONFIG_FP = ARGS[1]
+const CONFIG_FPS = ARGS
 
 struct NBodyParameters
     masses::Vector{Unitful.Mass}
@@ -168,6 +168,8 @@ function simulate(config_filepath::String)
     write_simulation(output_fp, time, positions, velocities, [body["name"] for body in config["bodies"]])
 end
 
-simulate(CONFIG_FP)
+for config_fp in CONFIG_FPS
+    simulate(config_fp)
+end
 
 end
