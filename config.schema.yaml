@@ -1,0 +1,49 @@
+type: object
+required:
+  - timespan
+  - timestep
+  - bodies
+  - solver
+properties:
+  timespan:
+    type: string
+    description: Time over which to simulate. The start time is t=0, and the end is whatever this value is. Should be parsable by Unitful.jl's uparse function.
+  timestep:
+    type: string
+    description: Timestep over which to simulate, if relevant. Should be parsable by Unitful.jl's uparse function.
+  bodies:
+    type: array
+    description: A list of moving bodies in the gravitational simulation.
+    items:
+      type: object
+      description: A moving body with a name, mass
+      required:
+        - name
+        - mass
+        - initial_position
+        - initial_velocity
+      properties:
+        name:
+          type: string
+          description: Name of this moving body.
+        mass:
+          type: string
+          description: Mass of the moving body. Should be parsable by Unitful.jl's uparse function.
+        initial_position:
+          type: array
+          description: initial position of the moving body.
+          items:
+            type: string
+            description: A position along a coordinate. Should be parsable by Unitful.jl's uparse function.
+        initial_velocity:
+          type: array
+          description: initial velocity of the moving body.
+          items:
+            type: string
+            description: A velocity along a coordinate. Should be parsable by Unitful.jl's uparse function.
+  solver:
+    type: string
+    description: Which solver to use on the dynamical ODE.
+    enum:
+      - Euler
+      - SymplecticEuler

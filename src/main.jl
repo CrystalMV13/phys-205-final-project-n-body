@@ -4,30 +4,83 @@ using DifferentialEquations
 using OrdinaryDiffEqLowOrderRK
 using OrdinaryDiffEqSymplecticRK
 using LinearAlgebra
+using YAML
+using Match
+using CSV
+import Configurations
 
+const GRAVITATIONAL_CONSTANT = 6.67430e-11u"m^3/(kg * s^2)"
 
-gravitational_constant = 6.67430e-11u"m^3/(kg * s^2)"
-solar_mass = 1.988475e30u"kg"
-solar_position = [0.0u"m", 0.0u"m", 0.0u"m"]
-masses = [5.9722e24u"kg" 1e10*5.9722e24u"kg"]
-println(masses)
+const CONFIG_FP = ARGS[1]
+const CONFIG = YAML.load_file(CONFIG_FP)
 
-initial_positions = [1.0u"AU" 0.0u"AU" 0.0u"AU"; 0.5u"AU" 0.0u"AU" 0.0u"AU"]
-initial_velocities = [0.0u"m/s" (2 * pi * 1.0u"AU") / 1u"yr" 0.0u"m/s"; 0.0u"m/s" (2 * pi * 1.0u"AU") / 1u"yr" 0.0u"m/s"]
+const OUTPUT_FP = joinpath(dirname(CONFIG_FP), "simulation.csv")
 
+const TIMESPAN = uparse(CONFIG["timespan"])
+const TIMESTEP = CONFIG["timestep"] === nothing ? nothing : uparse(CONFIG["timestep"])
 
+"""
+    read_initial_positions(bodies)
+
+Read the initial positions of a list of moving bodies, as is specified in the config YAML schema.
+Errors if the initial positions are not `uparse`-able as distances.
+"""
+function read_initial_positions(bodies)
+    initial_positions = [uparse.(body["initial_position"], unit_context=[Unitful, UnitfulAstro]) for body in bodies]
+    return stack(initial_positions, dims=1) .|> u"AU" # check type implicitly
+end
+
+"""
+    read_initial_velocities(bodies)
+
+Read the initial velocities of a list of moving bodies, as is specified in the config YAML schema.
+Errors if the initial positions are not `uparse`-able as velocities.
+"""
+function read_initial_velocities(bodies)
+    initial_velocities = [uparse.(body["initial_velocity"], unit_context=[Unitful, UnitfulAstro]) for body in bodies]
+    return stack(initial_velocities, dims=1) .|> u"m/s" # check type implicitly
+end
+
+"""
+    read_solver(solver::String)
+
+Interpret the correct solver algorithm from the string given in the YAML config.
+"""
+function read_solver(solver::String)
+    @match solver begin
+        "Euler" => Euler()
+        "SymplecticEuler" => SymplecticEuler()
+        _ => nothing
+    end
+end
+
+MASSES = [uparse(body["mass"], unit_context=[Unitful, UnitfulAstro]) for body in CONFIG["bodies"]]
+
+INITIAL_POSITIONS = read_initial_positions(CONFIG["bodies"])
+INITIAL_VELOCITIES = read_initial_velocities(CONFIG["bodies"])
+
+"""
+    calculate_gravitational_acceleration(gravitator_position, gravitator_mass, gravitatee_position)
+
+Calculate the gravitational acceleration on the gravitatee from the gravitator.
+"""
 function calculate_gravitational_acceleration(gravitator_position, gravitator_mass, gravitatee_position)
     distance_vector = gravitator_position - gravitatee_position
     distance = norm(distance_vector)
-    return distance_vector * (gravitational_constant * gravitator_mass) / distance^3
+    return distance_vector * (GRAVITATIONAL_CONSTANT * gravitator_mass) / distance^3
 end
 
+"""
+    n_body_acceleration(dv, v, u, p, t)
+
+Acceleration function for the n-body dynamical ODE, to be used in an ODEDynamicalProblem.
+"""
 function n_body_acceleration(dv, v, u, p, t)
     num_objects = size(u, 1)
     for gravitatee_index in 1:num_objects
         gravitatee_position = u[gravitatee_index, :]
 
-        acceleration = calculate_gravitational_acceleration(solar_position, solar_mass, gravitatee_position)
+        acceleration = 0.0u"m/s^2" * zeros(gravitatee_position.size)
         for gravitator_index in 1:num_objects
             gravitator_is_gravitatee = gravitator_index == gravitatee_index
             if gravitator_is_gravitatee
@@ -35,7 +88,7 @@ function n_body_acceleration(dv, v, u, p, t)
             end
 
             gravitator_position = u[gravitator_index, :]
-            gravitator_mass = masses[gravitator_index]
+            gravitator_mass = MASSES[gravitator_index]
 
             acceleration += calculate_gravitational_acceleration(gravitator_position, gravitator_mass, gravitatee_position)
         end
@@ -44,12 +97,17 @@ function n_body_acceleration(dv, v, u, p, t)
     end
 end
 
+"""
+    n_body_velocity(du, v, u, p, t)
+
+Velocity function for the n-body dynamical ODE, to be used in an ODEDynamicalProblem.
+"""
 function n_body_velocity(du, v, u, p, t)
     du .= v
 end
 
-n_body_problem = DynamicalODEProblem(n_body_acceleration, n_body_velocity, initial_velocities, initial_positions, (0.0u"yr", 1.0u"yr"))
-solution = solve(n_body_problem, SymplecticEuler(), dt=24u"hr")
+n_body_problem = DynamicalODEProblem(n_body_acceleration, n_body_velocity, INITIAL_VELOCITIES, INITIAL_POSITIONS, (0.0u"s", TIMESPAN))
+solution = solve(n_body_problem, read_solver(CONFIG["solver"]), dt=TIMESTEP)
 
 time = solution.t
 
@@ -57,13 +115,14 @@ time = solution.t
 velocities = cat([solution[:, t_index].x[1] for t_index in 1:length(solution.t)]..., dims=3)
 positions = cat([solution[:, t_index].x[2] for t_index in 1:length(solution.t)]..., dims=3)
 
-x = positions[:, 1, :]' .|> u"AU" .|> ustrip
-y = positions[:, 2, :]' .|> u"AU" .|> ustrip
+# Collect and write data. We convert to standard units, then strip them.
+data = Dict("time" => time .|> u"s" .|> ustrip)
+for coordinate_index in 1:positions.size[2]
+    for body_index in 1:positions.size[1]
+        body = CONFIG["bodies"][body_index]
+        data["$(body["name"])_position_$(coordinate_index)"] = positions[body_index, coordinate_index, :] .|> u"AU" .|> ustrip
+        data["$(body["name"])_velocity_$(coordinate_index)"] = velocities[body_index, coordinate_index, :] .|> u"m/s" .|> ustrip
+    end
+end
 
-using Plots;
-plot(x, y, label=["Earth" "Other planet"]);
-xlabel!("X (AU)")
-ylabel!("Y (AU)")
-xlims!(-5, 5)
-
-savefig("test.png")
+CSV.write(OUTPUT_FP, data)
