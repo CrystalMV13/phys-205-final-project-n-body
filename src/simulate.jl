@@ -3,14 +3,14 @@ export simulate
 
 using Unitful
 using UnitfulAstro
-using DifferentialEquations
-using OrdinaryDiffEqLowOrderRK
-using OrdinaryDiffEqSymplecticRK
 using LinearAlgebra
+using OrdinaryDiffEq
+using OrdinaryDiffEqLowOrderRK # has Euler
+using OrdinaryDiffEqSymplecticRK # for dynamical symplectic integrators
 using YAML
 using Match
 using CSV
-import Configurations
+
 
 const GRAVITATIONAL_CONSTANT = 6.67430e-11u"m^3/(kg * s^2)"
 
@@ -139,7 +139,7 @@ Write the simulation to a CSV file at the given filepath. The CSV will contain
 a column "time" for each timestep, and "(body_name)_(position|velocity)_(coordinate index)".
 So the column for Earth's y velocity will be "Earth_velocity_2".
 """
-function write_simulation(filepath::String, time::Vector{Unitful.Time}, positions::Array{Unitful.Length}, velocities::Array{Unitful.Velocity}, body_names::Vector{String})
+function write_simulation(filepath::String, time::Vector{<:Unitful.Time{<:Real}}, positions::Array{<:Unitful.Length{<:Real}, 3}, velocities::Array{<:Unitful.Velocity{<:Real}, 3}, body_names::Vector{String})
     # Collect and write data. We convert to standard units, then strip them.
     data = Dict("time" => time .|> u"s" .|> ustrip)
     for coordinate_index in 1:positions.size[2]
