@@ -57,14 +57,15 @@ function read_solver(solver::String)
 end
 
 """
-    calculate_gravitational_acceleration(gravitator_position, gravitator_mass, gravitatee_position)
+    update_gravitational_acceleration(acceleration::Vector{<:Unitful.Acceleration{<:Real}}, gravitator_position::Vector{<:Unitful.Length{<:Real}}, gravitator_mass::Unitful.Mass{<:Real}, gravitatee_position::Vector{<:Unitful.Length{<:Real}})
 
-Calculate the gravitational acceleration on the gravitatee from the gravitator.
+Update the gravitational acceleration on the gravitatee from the gravitator.
+Calculated in-place to save memory.
 """
-function calculate_gravitational_acceleration(gravitator_position, gravitator_mass, gravitatee_position)
+function update_gravitational_acceleration(acceleration::AbstractArray{<:Unitful.Acceleration{<:Real}, 1}, gravitator_position::AbstractArray{<:Unitful.Length{<:Real}, 1}, gravitator_mass::Unitful.Mass{<:Real}, gravitatee_position::AbstractArray{<:Unitful.Length{<:Real}, 1})
     distance_vector = gravitator_position - gravitatee_position
     distance = norm(distance_vector)
-    return distance_vector * (GRAVITATIONAL_CONSTANT * gravitator_mass) / distance^3
+    acceleration .+= distance_vector * (GRAVITATIONAL_CONSTANT * gravitator_mass) / distance^3
 end
 
 """
@@ -75,22 +76,21 @@ Acceleration function for the n-body dynamical ODE, to be used in an ODEDynamica
 function n_body_acceleration(dv, v, u, p::NBodyParameters, t)
     num_objects = size(u, 1)
     for gravitatee_index in 1:num_objects
-        gravitatee_position = u[gravitatee_index, :]
+        gravitatee_position = @view u[gravitatee_index, :]
 
-        acceleration = 0.0u"m/s^2" * zeros(gravitatee_position.size)
+        acceleration = @view dv[gravitatee_index, :]
+        acceleration .= 0.0u"m/s^2"
         for gravitator_index in 1:num_objects
             gravitator_is_gravitatee = gravitator_index == gravitatee_index
             if gravitator_is_gravitatee
                 continue
             end
 
-            gravitator_position = u[gravitator_index, :]
+            gravitator_position = @view u[gravitator_index, :]
             gravitator_mass = p.masses[gravitator_index]
 
-            acceleration += calculate_gravitational_acceleration(gravitator_position, gravitator_mass, gravitatee_position)
+            update_gravitational_acceleration(acceleration, gravitator_position, gravitator_mass, gravitatee_position)
         end
-
-        dv[gravitatee_index, :] = acceleration
     end
 end
 
