@@ -12,8 +12,6 @@ using Match
 using CSV
 
 
-const GRAVITATIONAL_CONSTANT = 6.67430e-11u"m^3/(kg * s^2)"
-
 const CONFIG_FPS = ARGS
 
 struct NBodyParameters
@@ -61,11 +59,12 @@ end
 
 Update the gravitational acceleration on the gravitatee from the gravitator.
 Calculated in-place to save memory.
+Uses the gravitational constant given in Unitful.jl, equal to 6.67430 x 10^(-11) m^3 / (kg s^2).
 """
 function update_gravitational_acceleration(acceleration::AbstractArray{<:Unitful.Acceleration{<:Real}, 1}, gravitator_position::AbstractArray{<:Unitful.Length{<:Real}, 1}, gravitator_mass::Unitful.Mass{<:Real}, gravitatee_position::AbstractArray{<:Unitful.Length{<:Real}, 1})
     distance_vector = gravitator_position - gravitatee_position
     distance = norm(distance_vector)
-    acceleration .+= distance_vector * (GRAVITATIONAL_CONSTANT * gravitator_mass) / distance^3
+    acceleration .+= distance_vector * (Unitful.G * gravitator_mass) / distance^3
 end
 
 """
