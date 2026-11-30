@@ -9,8 +9,9 @@ using Unitful
 
 const CONFIG_FPS = ARGS
 
+# Needed to not display the plot, but rather save it to a file
 Plots.default(show = false)
-ENV["GKSwstype"] = "nul"
+ENV["GKSwstype"] = "nul" 
 
 function plot_x_y_projection(out_dir::String, config::Dict, data::DataFrame)
     body_names = [body["name"] for body in config["bodies"]]
