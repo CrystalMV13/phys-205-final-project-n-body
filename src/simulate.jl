@@ -9,7 +9,7 @@ using OrdinaryDiffEqLowOrderRK # has Euler
 using OrdinaryDiffEqSymplecticRK # for dynamical symplectic integrators
 using YAML
 using Match
-using CSV
+using DelimitedFiles
 
 
 const CONFIG_FPS = ARGS
@@ -132,24 +132,31 @@ function solve_n_body_problem(config::Dict)
 end
 
 """
-    write_simulation(filepath::String, time::Vector{Unitful.Time}, positions::Array{Unitful.Length}, velocities::Array{Unitful.Velocity}, body_names::Vector{String})
+    write_simulation(output_dir::String, time::Vector{Unitful.Time}, positions::Array{Unitful.Length}, velocities::Array{Unitful.Velocity}, body_names::Vector{String})
 
 Write the simulation to a CSV file at the given filepath. The CSV will contain
 a column "time" for each timestep, and "(body_name)_(position|velocity)_(coordinate index)".
 So the column for Earth's y velocity will be "Earth_velocity_2".
 """
-function write_simulation(filepath::String, time::Vector{<:Unitful.Time{<:Real}}, positions::Array{<:Unitful.Length{<:Real}, 3}, velocities::Array{<:Unitful.Velocity{<:Real}, 3}, body_names::Vector{String})
-    # Collect and write data. We convert to standard units, then strip them.
-    data = Dict("time" => time .|> u"s" .|> ustrip)
-    for coordinate_index in 1:positions.size[2]
-        for body_index in 1:positions.size[1]
-            body_name = body_names[body_index]
-            data["$(body_name)_position_$(coordinate_index)"] = positions[body_index, coordinate_index, :] .|> u"AU" .|> ustrip
-            data["$(body_name)_velocity_$(coordinate_index)"] = velocities[body_index, coordinate_index, :] .|> u"m/s" .|> ustrip
-        end
-    end
+function write_simulation(output_dir::String, time::Vector{<:Unitful.Time{<:Real}}, positions::Array{<:Unitful.Length{<:Real}, 3}, velocities::Array{<:Unitful.Velocity{<:Real}, 3}, body_names::Vector{String})
+    # Helper function to write csv, since default delimiter is tab
+    writecsv(filepath, array) = writedlm(filepath, array, ",")
 
-    CSV.write(filepath, data)
+    # Collect and write data. We convert to standard units, then strip them.
+    writecsv(joinpath(output_dir, "time.csv"), time .|> u"s" .|> ustrip)
+
+    positions_standard = positions .|> u"AU" .|> ustrip
+    velocities_standard = velocities .|> u"km/s" .|> ustrip
+
+    for body_index in 1:positions.size[1]
+        body_name = body_names[body_index]
+        body_dir = joinpath(output_dir, body_name)
+        mkpath(body_dir)
+
+        # Transpose is needed to save each coordinate as a column
+        writecsv(joinpath(body_dir, "position.csv"), positions_standard[body_index, :, :]')
+        writecsv(joinpath(body_dir, "velocity.csv"), velocities_standard[body_index, :, :]')
+    end
 end
 
 """
@@ -160,11 +167,12 @@ a CSV.
 """
 function simulate(config_filepath::String)
     config = YAML.load_file(config_filepath)
-    output_fp = joinpath(dirname(config_filepath), "simulation.csv")
+    output_dir = joinpath(dirname(config_filepath), "simulation")
+    mkpath(output_dir)
 
     time, positions, velocities = solve_n_body_problem(config)
 
-    write_simulation(output_fp, time, positions, velocities, [body["name"] for body in config["bodies"]])
+    write_simulation(output_dir, time, positions, velocities, [body["name"] for body in config["bodies"]])
 end
 
 for config_fp in CONFIG_FPS
