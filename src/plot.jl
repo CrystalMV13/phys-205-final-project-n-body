@@ -42,7 +42,7 @@ energy here is associated to the pair, not to either body individually.
 """
 function calculate_potential_energy(mass_1::Unitful.Mass{<:Real}, mass_2::Unitful.Mass{<:Real}, position_1::AbstractArray{<:Unitful.Length{<:Real}, 1}, position_2::AbstractArray{<:Unitful.Length{<:Real}, 1})
     distance = norm(position_1 - position_2)
-    return Unitful.G * (mass_1 * mass_2) / distance
+    return - Unitful.G * (mass_1 * mass_2) / distance
 end
 
 """
