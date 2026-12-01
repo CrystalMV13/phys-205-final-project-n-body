@@ -30,7 +30,7 @@ function read_initial_positions(bodies)
 
     # Need to convert to Float; Julia might read config as fraction if decimal not given explicitly in config.
     # This would be a problem for typing
-    return stack(initial_positions, dims=1) .|> Float32 .|> u"AU" 
+    return stack(initial_positions, dims=1) .|> Float64 .|> u"AU" 
 end
 
 """
@@ -44,7 +44,7 @@ function read_initial_velocities(bodies)
 
     # Need to convert to Float; Julia might read config as fraction if decimal not given explicitly in config.
     # This would be a problem for typing
-    return stack(initial_velocities, dims=1) .|> Float32 .|> u"m/s"
+    return stack(initial_velocities, dims=1) .|> Float64 .|> u"m/s"
 end
 
 """
