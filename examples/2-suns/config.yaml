@@ -1,0 +1,26 @@
+# $schema: ../../config.schema.yaml
+
+timespan: 100(yr)
+timestep: 7(d)
+bodies:
+  - name: Sun1
+    mass: 1.988475e30(kg)
+    initial_position:
+      - 0.5(AU)
+      - 0.0(AU)
+      - 0.0(AU)
+    initial_velocity:
+      - 0.0(m/s)
+      - -20000.0(m/s)
+      - 0.0(m/s)
+  - name: Sun2
+    mass: 1.988475e30(kg)
+    initial_position:
+      - -0.5(AU)
+      - 0.0(AU)
+      - 0.0(AU)
+    initial_velocity:
+      - 0.0(m/s)
+      - 20000.0(m/s)
+      - 0.0(m/s)
+solver: SymplecticEuler
