@@ -160,10 +160,11 @@ function plot_all(config_fp::String)
     out_dir = dirname(config_fp)
     sim_dir = joinpath(out_dir, "simulation")
 
-    readcsv(filepath) = readdlm(filepath, ',')
+    # Read numbers explicitly as floats
+    readcsv(filepath) = readdlm(filepath, ',') .|> Float32
 
     time = readcsv(joinpath(sim_dir, "time.csv"))[:, 1] * u"s" # odd indexing to get a vector. time.csv has one column
-    masses = [uparse(body["mass"], unit_context=[Unitful, UnitfulAstro]) for body in config["bodies"]]
+    masses = [uparse(body["mass"], unit_context=[Unitful, UnitfulAstro]) |> Float32 for body in config["bodies"]]
     # Shape (body_index, time_index, coordinate_index)
     positions = stack([readcsv(joinpath(sim_dir, body["name"], "position.csv")) for body in config["bodies"]], dims=1) * u"AU"
     velocities = stack([readcsv(joinpath(sim_dir, body["name"], "velocity.csv")) for body in config["bodies"]], dims=1) * u"km/s"

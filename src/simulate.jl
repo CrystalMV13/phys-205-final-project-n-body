@@ -27,7 +27,10 @@ Errors if the initial positions are not `uparse`-able as distances.
 """
 function read_initial_positions(bodies)
     initial_positions = [uparse.(body["initial_position"], unit_context=[Unitful, UnitfulAstro]) for body in bodies]
-    return stack(initial_positions, dims=1) .|> u"AU" # check type implicitly
+
+    # Need to convert to Float; Julia might read config as fraction if decimal not given explicitly in config.
+    # This would be a problem for typing
+    return stack(initial_positions, dims=1) .|> Float32 .|> u"AU" 
 end
 
 """
@@ -38,7 +41,10 @@ Errors if the initial positions are not `uparse`-able as velocities.
 """
 function read_initial_velocities(bodies)
     initial_velocities = [uparse.(body["initial_velocity"], unit_context=[Unitful, UnitfulAstro]) for body in bodies]
-    return stack(initial_velocities, dims=1) .|> u"m/s" # check type implicitly
+
+    # Need to convert to Float; Julia might read config as fraction if decimal not given explicitly in config.
+    # This would be a problem for typing
+    return stack(initial_velocities, dims=1) .|> Float32 .|> u"m/s"
 end
 
 """
@@ -138,7 +144,7 @@ Write the simulation to a CSV file at the given filepath. The CSV will contain
 a column "time" for each timestep, and "(body_name)_(position|velocity)_(coordinate index)".
 So the column for Earth's y velocity will be "Earth_velocity_2".
 """
-function write_simulation(output_dir::String, time::Vector{<:Unitful.Time{<:Real}}, positions::Array{<:Unitful.Length{<:Real}, 3}, velocities::Array{<:Unitful.Velocity{<:Real}, 3}, body_names::Vector{String})
+function write_simulation(output_dir::String, time::AbstractArray{<:Unitful.Time{<:Real}, 1}, positions::AbstractArray{<:Unitful.Length{<:Real}, 3}, velocities::AbstractArray{<:Unitful.Velocity{<:Real}, 3}, body_names::Vector{String})
     # Helper function to write csv, since default delimiter is tab
     writecsv(filepath, array) = writedlm(filepath, array, ",")
 
