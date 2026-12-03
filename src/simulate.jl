@@ -140,9 +140,9 @@ end
 """
     write_simulation(output_dir::String, time::Vector{Unitful.Time}, positions::Array{Unitful.Length}, velocities::Array{Unitful.Velocity}, body_names::Vector{String})
 
-Write the simulation to a CSV file at the given filepath. The CSV will contain
-a column "time" for each timestep, and "(body_name)_(position|velocity)_(coordinate index)".
-So the column for Earth's y velocity will be "Earth_velocity_2".
+Write the simulation to CSV files at the given filepath. The CSVs will be written
+to the given output_directory, writing a `time.csv` file and a `{body_name}/position.csv`
+and `{body_name}/velocity.csv` for each body.
 """
 function write_simulation(output_dir::String, time::AbstractArray{<:Unitful.Time{<:Real}, 1}, positions::AbstractArray{<:Unitful.Length{<:Real}, 3}, velocities::AbstractArray{<:Unitful.Velocity{<:Real}, 3}, body_names::Vector{String})
     # Helper function to write csv, since default delimiter is tab
@@ -169,7 +169,7 @@ end
     simulate(config_filepath::String)
 
 Read a configuration file, run the simulation on its contents, and write it to
-a CSV.
+CSVs.
 """
 function simulate(config_filepath::String)
     config = YAML.load_file(config_filepath)
