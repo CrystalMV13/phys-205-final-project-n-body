@@ -57,6 +57,18 @@ center_of_mass =
     (mass_sun * initial_position_sun + mass_earth * initial_position_earth) /
     (mass_sun + mass_earth)
 
+# Use geometric version of calculation for clarity
+gravitational_parameter = Unitful.G * (mass_sun + mass_earth)
+function calculate_eccentricity_vector(initial_position, initial_velocity)
+    initial_position -= center_of_mass
+    unit_position_vector = initial_position / norm(initial_position)
+    h = cross(initial_position, initial_velocity)
+    return (cross(initial_velocity, h) / gravitational_parameter) - unit_position_vector
+end
+
+eccentricity_vector_sun = calculate_eccentricity_vector(initial_position_sun, initial_velocity_sun)
+eccentricity_vector_earth = calculate_eccentricity_vector(initial_position_earth, initial_velocity_earth)
+
 
 function r(eccentricity)
     return (theta -> (1 + eccentricity * cos(theta))^(-1))
@@ -64,15 +76,15 @@ end
 
 radius_sun(theta) =
     (
-        (norm(initial_position_sun) * norm(initial_velocity_sun))^2 /
+        (norm(cross(initial_position_sun, initial_velocity_sun)))^2 /
         (Unitful.G * mass_earth)
-    ) * r(0)(theta)
+    ) * r(norm(eccentricity_vector_sun))(theta)
 
 radius_earth(theta) =
     (
-        (norm(initial_position_earth) * norm(initial_velocity_earth))^2 /
+        (norm(cross(initial_position_earth, initial_velocity_earth)))^2 /
         (Unitful.G * mass_sun)
-    ) * r(0)(theta)
+    ) * r(norm(eccentricity_vector_earth))(theta)
 
 
 theta = range(0, 2pi, length = 10^2)
@@ -115,7 +127,7 @@ plot!(
     color = :blue,
 )
 
-savefig(p, "plots/earth-circular.png")
+savefig(p, joinpath(@__DIR__, "earth-circular.png"))
 
 
 animation = @animate for i = 1:positions.size[2]
@@ -138,19 +150,20 @@ animation = @animate for i = 1:positions.size[2]
         color = :lightblue,
     )
     plot!(
-        r_sun .* cos.(theta),
-        r_sun .* sin.(theta),
+        center_of_mass[1] .+ (r_sun .* cos.(theta)),
+        center_of_mass[2] .+ (r_sun .* sin.(theta)),
         label = "Sun (analytic)",
         linesyle = :solid,
         color = :red,
     )
     plot!(
-        r_earth .* cos.(theta),
-        r_earth .* sin.(theta),
+        center_of_mass[1] .+ (r_earth .* cos.(theta)),
+        center_of_mass[2] .+ (r_earth .* sin.(theta)),
         label = "Earth (analytic)",
         linestyle = :solid,
         color = :blue,
     )
+    annotate!((1.1, 0.1), text("\$ t = $(time[i] |> u"d" |> ustrip) \\mathrm{days} \$", :white, :left))
 end every 10
 
-gif(animation, "plots/earth-circular-animation.gif", fps = 24)
+gif(animation, joinpath(@__DIR__, "earth-circular-animation.gif"), fps = 24)

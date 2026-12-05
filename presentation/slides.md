@@ -172,10 +172,10 @@ $$
 
 :::div{v-click .text-5}
   $$
-  \begin{aligned}
-  \mathbf{\vec{r}}_1 &= \mathbf{\vec{r}}_\text{cm} + \frac{(\| \mathbf{\vec{r}}_1(0) \| \| \mathbf{\vec{v}}_1(0) \|)^2}{G m_2} \frac{1}{1 + \varepsilon \cos(\theta)} \\
-  \mathbf{\vec{r}}_2 &= \mathbf{\vec{r}}_\text{cm} + \frac{(\| \mathbf{\vec{r}}_2(0) \| \| \mathbf{\vec{v}}_2(0) \|)^2}{G m_1} \frac{1}{1 + \varepsilon \cos(\theta)} \\
-  \end{aligned}
+    \begin{aligned}
+    \mathbf{\vec{r}}_1 &= \mathbf{\vec{r}}_\text{cm} + \frac{\| \mathbf{\vec{r}}_1(0) \times \mathbf{\vec{v}}_1(0) \|^2}{G m_2} \frac{1}{1 + \varepsilon \cos(\theta)} \\
+    \mathbf{\vec{r}}_2 &= \mathbf{\vec{r}}_\text{cm} + \frac{\| \mathbf{\vec{r}}_2(0) \times \mathbf{\vec{v}}_2(0) \|^2}{G m_1} \frac{1}{1 + \varepsilon \cos(\theta)} \\
+    \end{aligned}
   $$
 :::
 
@@ -275,5 +275,105 @@ $$
 # A simulation!
 
 :::div{.flex.justify-around}
-<img src="./assets/figures/earth-circular-animation.gif" width="600" alt="An animation displaying the analytical solutions to a Sun-Earth system, compared to the simulated solutions.">
+
+<img src="./assets/figures/earth-circular-animation.gif"
+  width="600"
+  alt="An animation displaying the analytical solutions to a Sun-Earth system, compared to the simulated solutions."
+  v-motion :initial="{x: 250, y: 50, opacity: 1, scale: 1.5}" :click-0="{x: 0, y: 0, scale: 1}">
+
+<img src="./assets/figures/earth-circular-energy.png"
+  width="600"
+  alt="An animation displaying the analytical solutions to a Sun-Earth system, compared to the simulated solutions."
+  v-click v-motion :initial="{opacity: 0}" :enter="{opacity: 1}">
+
+:::
+
+---
+
+# What went wrong?
+
+:::div{.flex.justify-around}
+  :::div{.text-center}
+    Differential Equation
+    :::div{.view-transition-eq.mt--2}
+    $$
+      \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2} = \frac{G m}{\| \mathbf{\vec{r}} \|^3} \mathbf{\vec{r}}
+    $$
+    :::
+  :::
+
+  :::div{.text-center}
+    Initial position
+    :::div{.view-transition-initial-position.mt--2}
+    $$
+      \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2}(t = 0) = \mathbf{\vec{r}}_0
+    $$
+    :::
+  :::
+
+  :::div{.text-center}
+    Initial velocity
+    :::div{.view-transition-initial-velocity.mt--2}
+    $$
+      \frac{\mathrm{d} \mathbf{\vec{r}}}{\mathrm{d}t}(t = 0) = \mathbf{\vec{v}}_0
+    $$
+    :::
+  :::
+:::
+
+
+::div{.grid.text-10 v-motion :initial="{x: 0}" :click-3="{x: -200}"}
+  :::div{v-click.hide .col-start-1.row-start-1}  
+  $$
+    \begin{aligned}
+    \mathbf{\vec{r}}_{i + 1} &= \mathbf{\vec{r}}_i + \mathbf{\vec{v}}_i \Delta t \\
+    \mathbf{\vec{v}}_{i + 1} &= \mathbf{\vec{v}}_i + \mathbf{\vec{a}}_i \Delta t 
+    \end{aligned}
+  $$
+  :::
+
+  :::div{v-after v-click.hide .col-start-1.row-start-1}
+  $$
+    \begin{aligned}
+    \mathbf{\vec{r}}_{i + 1} &= \mathbf{\vec{r}}_i + \mathbf{\vec{v}}_{i+1} \Delta t \\
+    \mathbf{\vec{v}}_{i + 1} &= \mathbf{\vec{v}}_i + \mathbf{\vec{a}}_i \Delta t 
+    \end{aligned}
+  $$
+  :::
+
+  :::div{v-after .col-start-1.row-start-1}
+  $$
+    \begin{aligned}
+    \mathbf{\vec{v}}_{i + 1} &= \mathbf{\vec{v}}_i + \mathbf{\vec{a}}_i \Delta t \\
+    \mathbf{\vec{r}}_{i + 1} &= \mathbf{\vec{r}}_i + \mathbf{\vec{v}}_{i+1} \Delta t
+    \end{aligned}
+  $$
+  :::
+::
+
+::div{v-click v-motion :initial="{x: 500}" :enter="{x: 0}" .absolute.right-10.bottom-18.text-15.line-height-14.text-center}
+**Symplectic** \
+Euler!
+::
+
+<!--
+According to [Wiktionary](https://en.wiktionary.org/wiki/symplectic), Symplectic means: "That is equipped with an alternating nondegenerate bilinear form." Or, in real terms, it conserves energy.
+-->
+
+---
+
+# A better simulation!
+
+:::div{.flex.justify-around}
+
+<img src="./assets/figures/earth-circular-animation-symplectic.gif"
+  width="600"
+  alt="An animation displaying the analytical solutions to a Sun-Earth system, compared to the simulated solutions."
+  v-motion :initial="{x: 250, y: 50, opacity: 1, scale: 1.5}" :click-0="{x: 0, y: 0, scale: 1}">
+
+<img src="./assets/figures/earth-circular-symplectic-energy.png"
+  width="600"
+  alt="An animation displaying the analytical solutions to a Sun-Earth system, compared to the simulated solutions."
+  v-click v-motion :initial="{opacity: 0}" :enter="{opacity: 1}">
+
 :::
