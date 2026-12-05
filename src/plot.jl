@@ -14,6 +14,8 @@ const CONFIG_FPS = ARGS
 Plots.default(show = false)
 ENV["GKSwstype"] = "nul"
 
+theme(:rose_pine)
+default(dpi = 300)
 
 """
     calculate_kinetic_energy(mass::Unitful.Mass{<:Real}, velocity::AbstractArray{<:Unitful.Velocity{<:Real}, 1})
@@ -223,7 +225,12 @@ function plot_2d_animation(
 )
     body_names = [body["name"] for body in config["bodies"]]
 
+    # Messy code to find maximum range of dimensionality. 
     lims = extrema(positions, dims = [1, 2])[1, 1, :]
+    # ranges = [maxi - mini for (mini, maxi) in lims]
+    # max_range = maximum(ranges)
+
+    # lims = [mini ]
 
     anim = @animate for i = 1:positions.size[2]
         p = plot()
@@ -236,6 +243,7 @@ function plot_2d_animation(
                 legend = :outertopright, # stabilize animation
                 xlim = lims[1],
                 ylim = lims[2],
+                aspect_ratio = :equal,
             )
         end
     end every 10
