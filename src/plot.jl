@@ -127,6 +127,7 @@ function plot_x_y_projection(out_dir::String, config::Dict, positions::AbstractA
             positions[body_index, :, 1],
             positions[body_index, :, 2],
             label = body_names[body_index],
+            legend = :outertopright,
         )
     end
 
@@ -139,6 +140,8 @@ end
 function plot_3d_animation(out_dir::String, config::Dict, positions::AbstractArray{<:Unitful.Length{<:Real}, 3})
     body_names = [body["name"] for body in config["bodies"]]
 
+    lims = extrema(positions, dims=[1, 2])[1, 1, :]
+
     anim = @animate for i = 1:positions.size[2]
         p = plot3d()
         for body_index in 1:positions.size[1]
@@ -148,11 +151,38 @@ function plot_3d_animation(out_dir::String, config::Dict, positions::AbstractArr
                 positions[body_index, 1:i, 2],
                 positions[body_index, 1:i, 3],
                 label = body_names[body_index],
+                legend = :outertopright, # stabilize animation
+                xlim=lims[1],
+                ylim=lims[2],
+                zlim=lims[3],
             )
         end
     end every 10
 
     gif(anim, joinpath(out_dir, "3d_animation.gif"), fps = 24)
+end
+
+function plot_2d_animation(out_dir::String, config::Dict, positions::AbstractArray{<:Unitful.Length{<:Real}, 3})
+    body_names = [body["name"] for body in config["bodies"]]
+
+    lims = extrema(positions, dims=[1, 2])[1, 1, :]
+
+    anim = @animate for i = 1:positions.size[2]
+        p = plot()
+        for body_index in 1:positions.size[1]
+            p = plot(
+                p,
+                positions[body_index, 1:i, 1],
+                positions[body_index, 1:i, 2],
+                label = body_names[body_index],
+                legend = :outertopright, # stabilize animation
+                xlim=lims[1],
+                ylim=lims[2],
+            )
+        end
+    end every 10
+
+    gif(anim, joinpath(out_dir, "2d_animation.gif"), fps = 24)
 end
 
 function plot_all(config_fp::String)
@@ -170,6 +200,7 @@ function plot_all(config_fp::String)
     velocities = stack([readcsv(joinpath(sim_dir, body["name"], "velocity.csv")) for body in config["bodies"]], dims=1) * u"km/s"
 
     plot_x_y_projection(out_dir, config, positions)
+    plot_2d_animation(out_dir, config, positions)
     plot_3d_animation(out_dir, config, positions)
     plot_energy(out_dir, config, time, masses, positions, velocities)
 end

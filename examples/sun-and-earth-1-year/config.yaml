@@ -1,0 +1,26 @@
+# $schema: ../../config.schema.yaml
+
+timespan: 1(yr)
+timestep: 1(d)
+bodies:
+  - name: Sun
+    mass: 1.988475e30(kg)
+    initial_position:
+      - 0.0(AU)
+      - 0.0(AU)
+      - 0.0(AU)
+    initial_velocity:
+      - 0.0(m/s)
+      - 0.0(m/s)
+      - 0.0(m/s)
+  - name: Earth
+    mass: 5.9722e24(kg)
+    initial_position:
+      - 1.0(AU)
+      - 0.0(AU)
+      - 0.0(AU)
+    initial_velocity:
+      - 0.0(m/s)
+      - 29785.25437(m/s) # This is cheekily just (2 * pi * 1(AU)) / 1(yr)
+      - 0.0(m/s)
+solver: Euler
