@@ -113,38 +113,40 @@ transition: view-transition
 
 :::div{v-click}
 $$
-  F_g = \frac{G M m}{r^2} \Rightarrow \mathbf{\vec{a}} = \frac{\mathbf{\vec{F}}_g}{m} = \frac{G M}{\| \mathbf{\vec{r}} \|^3} \mathbf{\vec{r}}
+  |F_g| = \frac{G m_1 m_2}{r^2} \Rightarrow \mathbf{\vec{a}}_2 = \frac{\mathbf{\vec{F}}_2}{m_2} = - \frac{G m_1}{\| \mathbf{\vec{r}}_{1 2} \|^3} \mathbf{\vec{r}}_{1 2}
 $$
 :::
 
-:::div{v-click .view-transition-eq}
-$$
-  \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2} = \frac{G M}{\| \mathbf{\vec{r}} \|^3} \mathbf{\vec{r}}
-$$
-:::
+:::div{.text-5.mt-8}
+  :::div{v-click .view-transition-eq}
+  $$
+    \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2} = \frac{G m}{\| \mathbf{\vec{r}} \|^3} \mathbf{\vec{r}}
+  $$
+  :::
 
-:::div{v-click .view-transition-initial-position}
-$$
-  \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2}(t = 0) = \mathbf{\vec{r}}_0
-$$
-:::
+  :::div{v-click .view-transition-initial-position}
+  $$
+    \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2}(t = 0) = \mathbf{\vec{r}}_0
+  $$
+  :::
 
-:::div{v-click .view-transition-initial-velocity}
-$$
-  \frac{\mathrm{d} \mathbf{\vec{r}}}{\mathrm{d}t}(t = 0) = \mathbf{\vec{v}}_0
-$$
+  :::div{v-click .view-transition-initial-velocity}
+  $$
+    \frac{\mathrm{d} \mathbf{\vec{r}}}{\mathrm{d}t}(t = 0) = \mathbf{\vec{v}}_0
+  $$
+  :::
 :::
 
 ---
 
-# The Euler Method
+# Analytical Solution (PHYS 207)
 
 :::div{.flex.justify-around}
   :::div{.text-center}
     Differential Equation
     :::div{.view-transition-eq.mt--2}
     $$
-      \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2} = \frac{G M}{\| \mathbf{\vec{r}} \|^3} \mathbf{\vec{r}}
+      \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2} = \frac{G m}{\| \mathbf{\vec{r}} \|^3} \mathbf{\vec{r}}
     $$
     :::
   :::
@@ -168,10 +170,110 @@ $$
   :::
 :::
 
+:::div{v-click .text-5}
+  $$
+  \begin{aligned}
+  \mathbf{\vec{r}}_1 &= \mathbf{\vec{r}}_\text{cm} + \frac{(\| \mathbf{\vec{r}}_1(0) \| \| \mathbf{\vec{v}}_1(0) \|)^2}{G m_2} \frac{1}{1 + \varepsilon \cos(\theta)} \\
+  \mathbf{\vec{r}}_2 &= \mathbf{\vec{r}}_\text{cm} + \frac{(\| \mathbf{\vec{r}}_2(0) \| \| \mathbf{\vec{v}}_2(0) \|)^2}{G m_1} \frac{1}{1 + \varepsilon \cos(\theta)} \\
+  \end{aligned}
+  $$
+:::
 
-$$ {hide|1|2|all}{class:'text-10 mt--2'}
-\begin{aligned}
-\mathbf{\vec{r}}_{i + 1} &= \mathbf{\vec{r}}_i + \mathbf{\vec{v}}_i \Delta t \\
-\mathbf{\vec{v}}_{i + 1} &= \mathbf{\vec{v}}_i + \mathbf{\vec{a}}_i \Delta t 
-\end{aligned}
-$$
+
+---
+
+# The Euler Method
+
+:::div{.flex.justify-around}
+  :::div{.text-center}
+    Differential Equation
+    :::div{.view-transition-eq.mt--2}
+    $$
+      \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2} = \frac{G m}{\| \mathbf{\vec{r}} \|^3} \mathbf{\vec{r}}
+    $$
+    :::
+  :::
+
+  :::div{.text-center}
+    Initial position
+    :::div{.view-transition-initial-position.mt--2}
+    $$
+      \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2}(t = 0) = \mathbf{\vec{r}}_0
+    $$
+    :::
+  :::
+
+  :::div{.text-center}
+    Initial velocity
+    :::div{.view-transition-initial-velocity.mt--2}
+    $$
+      \frac{\mathrm{d} \mathbf{\vec{r}}}{\mathrm{d}t}(t = 0) = \mathbf{\vec{v}}_0
+    $$
+    :::
+  :::
+:::
+
+:::div{.flex.justify-between.items-center.mt--2}
+  :::div{v-motion :initial="{x: 200, scale: 1}" :click-3="{x: 0, scale: 0.75}" .text-10}
+    $$ {hide|1|2|all}{class:''}
+    \begin{aligned}
+    \mathbf{\vec{r}}_{i + 1} &= \mathbf{\vec{r}}_i + \mathbf{\vec{v}}_i \Delta t \\
+    \mathbf{\vec{v}}_{i + 1} &= \mathbf{\vec{v}}_i + \mathbf{\vec{a}}_i \Delta t 
+    \end{aligned}
+    $$
+  :::
+
+  :::div{v-click="4" .text-5}
+    $$
+    \begin{aligned}
+    &\mathbf{\vec{r}}_1(0) = \mathbf{\vec{0}}
+    &&
+    \mathbf{\vec{v}}_1(0) = \mathbf{\vec{0}} \\
+
+    &\mathbf{\vec{r}}_2(0) = \begin{pmatrix} 1 \mathrm{AU} \\ 0 \mathrm{AU} \\ 0 \mathrm{AU} \end{pmatrix}
+    &&
+    \mathbf{\vec{v}}_2(0) = \begin{pmatrix} 0 \frac{\mathrm{AU}}{\mathrm{yr}} \\ 2 \pi \frac{\mathrm{AU}}{\mathrm{yr}} \\ 0 \frac{\mathrm{AU}}{\mathrm{yr}} \end{pmatrix}
+    \end{aligned}
+    $$
+  :::
+:::
+
+---
+
+# Who's Julia?
+
+:::div{.grid.grid-cols-[6fr_4fr].gap-4}
+  :::div
+    :::div{v-click}
+    Julia is specifically geared toward:
+    - high-performance scientific computing
+      - still allows for scripting
+    - reproducibility
+    :::
+
+    :::div{v-click}
+    Julia has some neat features:
+    - built-in arrays
+    - stronger typing system, catching errors faster
+    - multiple dispatch
+    :::
+  :::
+
+  :::div{v-click .pt-20}
+  Julia has a rich ecosystem of packages, including:
+  - Unitful.jl
+  - DifferentialEquations.jl
+  - Plot.jl
+  :::
+:::
+
+<img src="./assets/julia-logo.svg" class="absolute top-4 right-10" width="200">
+
+
+---
+
+# A simulation!
+
+:::div{.flex.justify-around}
+<img src="./assets/figures/earth-circular-animation.gif" width="600" alt="An animation displaying the analytical solutions to a Sun-Earth system, compared to the simulated solutions.">
+:::
