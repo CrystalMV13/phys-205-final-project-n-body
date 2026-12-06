@@ -6,20 +6,24 @@ info: |
   I made an n-body simulation using a differential equations solver.
 transition: slide-left
 comark: true
-duration: 12min
+duration: 15min
 ---
 
 :::div{.flex.justify-between.items-center}
   :::div
   ## PHYS 205 Final Project
 
-  # Orbits
+  # Planets
 
   ## Crystal McArdle-Ventura
   :::
 
   :::div{.w-75}
-  ![https://itu.physics.uiowa.edu/labs/advanced/classifying-galaxies/part-1-hubbles-tuning-fork](./assets/planets.webp)
+  ![A very 90s animation of orbits, resembling superficially the solar system. Little metal balls orbit around a central orange orb. A metallic accretion disk orbits this "Sun". Smaller solar systems are found recursively along the orbits of the metal balls, bu they themselves do not orbit the central mass.](./assets/planets.webp)
+
+  :::div{.mt--4.text-2.text-right}
+    Unknown creator, gotten from [Pinterest](https://ar.pinterest.com/pin/128141551895522344/)
+  :::
   :::
 :::
 
@@ -36,19 +40,6 @@ duration: 12min
   }
 </style>
 
-<!-- 
-1 min: intro
-1 min: why planets
-1 min: diffeq
-1 min: Euler
-1 min: show orbits, talk about bad
-1 min: energy
-1 min: symplectic Euler
-1 min: show orbits
-1 min: energy again
-
--->
-
 ---
 
 # Why Planets?
@@ -62,7 +53,13 @@ duration: 12min
 - Simulation methods can be used for all types of physical systems
 :::
 
-<img v-click=2 v-motion :initial="{x: 500}" :enter="{x: 0}" class="absolute top-16 right-4" src="./assets/earth.gif" width="400">
+:::div{v-click=2 v-motion :initial="{x: 500}" :enter="{x: 0}" .absolute.top-16.right-4}
+  <img src="./assets/earth.gif" width="400">
+
+  :::div{.text-2.text-right}
+  Image by Marvel on [Wikipedia](https://commons.wikimedia.org/wiki/File:Rotating_earth_(large).gif)
+  :::
+:::
 
 ---
 transition: view-transition
@@ -232,7 +229,7 @@ $$
 
     &\mathbf{\vec{r}}_2(0) = \begin{pmatrix} 1 \mathrm{AU} \\ 0 \mathrm{AU} \\ 0 \mathrm{AU} \end{pmatrix}
     &&
-    \mathbf{\vec{v}}_2(0) = \begin{pmatrix} 0 \frac{\mathrm{AU}}{\mathrm{yr}} \\ 2 \pi \frac{\mathrm{AU}}{\mathrm{yr}} \\ 0 \frac{\mathrm{AU}}{\mathrm{yr}} \end{pmatrix}
+    \mathbf{\vec{v}}_2(0) = \begin{pmatrix} 0 \frac{\mathrm{AU}}{\mathrm{yr}} \\ 2 \pi \frac{\mathrm{AU}}{\mathrm{yr}} \\ 0 \frac{\mathrm{AU}}{\mathrm{yr}} \end{pmatrix} \\
     \end{aligned}
     $$
   :::
@@ -263,12 +260,17 @@ $$
   Julia has a rich ecosystem of packages, including:
   - Unitful.jl
   - DifferentialEquations.jl
-  - Plot.jl
+    - (Rackauckas & Nie 2017)
+  - Plots.jl
+    - (Breloff et al. 2026)
   :::
 :::
 
 <img src="./assets/julia-logo.svg" class="absolute top-4 right-10" width="200">
 
+:::div{.absolute.bottom-4.right-4}
+  
+:::
 
 ---
 
@@ -279,7 +281,7 @@ $$
 <img src="./assets/figures/earth-circular-animation.gif"
   width="600"
   alt="An animation displaying the analytical solutions to a Sun-Earth system, compared to the simulated solutions."
-  v-motion :initial="{x: 250, y: 50, opacity: 1, scale: 1.5}" :click-0="{x: 0, y: 0, scale: 1}">
+  v-click.mount v-motion :initial="{x: 250, y: 50, opacity: 1, scale: 1.5}" :click-2="{x: 0, y: 0, scale: 1}">
 
 <img src="./assets/figures/earth-circular-energy.png"
   width="600"
@@ -379,6 +381,8 @@ According to [Wiktionary](https://en.wiktionary.org/wiki/symplectic), Symplectic
 :::
 
 ---
+title: More 2-bodies
+---
 
 :::div{.flex.justify-around}
   <img src="./assets/figures/two-bodies.gif"
@@ -465,4 +469,24 @@ According to [Wiktionary](https://en.wiktionary.org/wiki/symplectic), Symplectic
   <img src="./assets/figures/solar-system-10-year.gif"
     width="700"
     alt="An animation displaying 10 years of the Solar System, simulated starting November 24, 2026.">
+:::
+
+:::div{.text-right.text-2.absolute.bottom-4.right-4}
+  Data from JPL Horizons,  
+  accessed 11/24/2026  
+  through `astroquery`.
+:::
+
+---
+
+# References
+
+:::div
+  astropy. “JPL Horizons Queries (Astropy).” Astroquery. Accessed November 24, 2026. https://docs.astropy.org/projects/astroquery/en/latest/jplhorizons/jplhorizons.html.
+
+  NASA Jet Propulsion Laboratory. “NASA/JPL Solar System Dynamics.” n.d. Accessed November 24, 2026. https://ssd.jpl.nasa.gov.
+
+  Rackauckas, Christopher, and Qing Nie. “DifferentialEquations.Jl–a Performant and Feature-Rich Ecosystem for Solving Differential Equations in Julia.” Journal of Open Research Software 5, no. 1 (2017).
+
+  Tom Breloff. Plots.Jl. V. Plots-v1.41.10. With Daniel Schwabeneder, Michael Krabbe Borregaard, Simon Christ, et al. Zenodo, released December 1, 2026. https://doi.org/10.5281/ZENODO.4725317.
 :::
