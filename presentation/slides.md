@@ -377,3 +377,93 @@ According to [Wiktionary](https://en.wiktionary.org/wiki/symplectic), Symplectic
   v-click v-motion :initial="{opacity: 0}" :enter="{opacity: 1}">
 
 :::
+
+---
+
+:::div{.flex.justify-around}
+  <img src="./assets/figures/two-bodies.gif"
+    width="550"
+    class="mt--9"
+    alt="An animation displaying four different two-body problems: one with a circular solution, one with a parabolic solution, one with an elliptical solution, and one with a hyperbolic solution.">
+:::
+
+---
+
+# $N$-body problem
+
+::div{.grid}
+  :::div{v-click.hide .flex.justify-around.col-start-1.row-start-1}
+    :::div{.text-center}
+      Differential Equation
+      :::div{.view-transition-eq.mt--2}
+      $$
+        \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2} = \frac{G m}{\| \mathbf{\vec{r}} \|^3} \mathbf{\vec{r}}
+      $$
+      :::
+    :::
+
+    :::div{.text-center}
+      Initial position
+      :::div{.view-transition-initial-position.mt--2}
+      $$
+        \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2}(t = 0) = \mathbf{\vec{r}}_0
+      $$
+      :::
+    :::
+
+    :::div{.text-center}
+      Initial velocity
+      :::div{.view-transition-initial-velocity.mt--2}
+      $$
+        \frac{\mathrm{d} \mathbf{\vec{r}}}{\mathrm{d}t}(t = 0) = \mathbf{\vec{v}}_0
+      $$
+      :::
+    :::
+  :::
+
+  :::div{v-after .col-start-1.row-start-1}
+    :::div{.text-center}
+      Differential Equations
+      :::div{.view-transition-eq.mt-8}
+      $$
+        \frac{\mathrm{d}^2 \mathbf{\vec{r}}_i}{\mathrm{d}t^2} = \sum_{j \neq i} \frac{G m_j}{\| \mathbf{\vec{r}}_j - \mathbf{\vec{r}}_i \|^3} (\mathbf{\vec{r}}_j - \mathbf{\vec{r}}_i)
+      $$
+      :::
+    :::
+
+    :::div{.flex.justify-around}
+      :::div{.text-center}
+        Initial positions
+        :::div{.view-transition-initial-position.mt--2}
+        $$
+          \mathbf{\vec{r}}_0
+          =
+          \begin{pmatrix} x_1 & y_1 & z_1 \\ \vdots & \vdots & \vdots \\ x_n & y_n & z_n \end{pmatrix}
+        $$
+        :::
+      :::
+
+      :::div{.text-center}
+        Initial velocities
+        :::div{.view-transition-initial-velocity.mt--2}
+        $$
+          \mathbf{\vec{v}}_0
+          =
+          \begin{pmatrix} v_{x_1} & v_{y_1} & v_{z_1} \\ \vdots & \vdots & \vdots \\ v_{x_n} & v_{y_n} & v_{z_n} \end{pmatrix}
+        $$
+        :::
+      :::
+    :::
+  :::
+::
+
+---
+
+# The Solar System
+
+:::div{.flex.justify-around}
+  <img src="./assets/figures/solar-system-10-year.gif"
+    width="700"
+    alt="An animation displaying the analytical solutions to a Sun-Earth system, compared to the simulated solutions."
+    v-click v-motion :initial="{opacity: 0}" :enter="{opacity: 1}">
+:::
