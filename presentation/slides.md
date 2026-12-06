@@ -464,6 +464,5 @@ According to [Wiktionary](https://en.wiktionary.org/wiki/symplectic), Symplectic
 :::div{.flex.justify-around}
   <img src="./assets/figures/solar-system-10-year.gif"
     width="700"
-    alt="An animation displaying the analytical solutions to a Sun-Earth system, compared to the simulated solutions."
-    v-click v-motion :initial="{opacity: 0}" :enter="{opacity: 1}">
+    alt="An animation displaying 10 years of the Solar System, simulated starting November 24, 2026.">
 :::
