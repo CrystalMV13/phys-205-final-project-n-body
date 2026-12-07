@@ -227,10 +227,12 @@ function plot_2d_animation(
 
     # Messy code to find maximum range of dimensionality. 
     lims = extrema(positions, dims = [1, 2])[1, 1, :]
-    # ranges = [maxi - mini for (mini, maxi) in lims]
-    # max_range = maximum(ranges)
+    ranges = [maxi - mini for (mini, maxi) in lims]
+    max_range = maximum(ranges)
 
-    # lims = [mini ]
+    ranges_leftover = max_range .- ranges
+
+    lims = [(mini - (range_leftover / 2), maxi + (range_leftover) / 2) for (range_leftover, (mini, maxi)) in zip(ranges_leftover, lims)]
 
     anim = @animate for i = 1:positions.size[2]
         p = plot()
