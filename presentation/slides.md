@@ -127,7 +127,7 @@ $$
 
   :::div{v-click .view-transition-initial-position}
   $$
-    \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2}(t = 0) = \mathbf{\vec{r}}_0
+    \mathbf{\vec{r}}(t = 0) = \mathbf{\vec{r}}_0
   $$
   :::
 
