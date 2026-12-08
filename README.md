@@ -20,7 +20,9 @@ The specification that a configuration file should follow is given in `config.sc
 ```yaml
 # $schema: path/to/repo/root/config.schema.yaml
 ```
- One can also give units in the form of `<number>[e<exponent>](<unit>)`. The units available are those in the [Unitful.jl](https://juliaphysics.github.io/Unitful.jl/stable/defaultunits/) and [UnitfulAstro.jl](https://juliaastro.org/UnitfulAstro.jl/stable/) packages. Note that giving incorrect units is not explicitly checked, but will error (e.g. giving `1(m/s)` as an `initial_position` will likely throw a hard-to-interpret error, as helper functions require positions to have length units).
+One can also give units in the form of `<number>[e<exponent>](<unit>)`. The units available are those in the [Unitful.jl](https://juliaphysics.github.io/Unitful.jl/stable/defaultunits/) and [UnitfulAstro.jl](https://juliaastro.org/UnitfulAstro.jl/stable/) packages. Note that giving incorrect units is not explicitly checked, but will error (e.g. giving `1(m/s)` as an `initial_position` will likely throw a hard-to-interpret error, as helper functions require positions to have length units).
+
+Be careful also not to give two objects with the same `initial_position`. Doing so will result in a long, hard-to-read error, because there Newtonian gravity tends to infinity.
 
 All in all, once `simulate.jl` is run, a directory will look like this (note all `.csv` files are headerless):
 ```
