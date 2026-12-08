@@ -67,8 +67,12 @@ transition: view-transition
 
 # How Planets?
 
-:::div{v-click v-motion :initial="{y: 1000}" :enter="{y: 0}" .text-center.text-30.line-height-30.mt-10.view-transition-diffeq}
+:::div{v-click v-motion :initial="{scale: 0, rotate: -5000}" :enter="{scale: 1, rotate: 0, transition: {ease: 'linear'}}" .text-center.text-30.line-height-30.mt-10.view-transition-diffeq}
 Differential Equations
+:::
+
+:::div{v-click v-motion .w-1000.mt-8 :initial="{x: 1000}" :enter="{x: -5000, transition: {duration: 20000, ease: 'linear'}}"}
+Disclaimer: please consult your doctor before starting Differential Equations. Differential Equations can cause symptoms such as headaches, instability, and death. Please do not take Differential Equations if you are allergic to Differential Equations.
 :::
 
 ---
