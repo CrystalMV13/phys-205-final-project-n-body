@@ -150,9 +150,9 @@ $$
 
   :::div{.text-center}
     Initial position
-    :::div{.view-transition-initial-position.mt--2}
+    :::div{.view-transition-initial-position}
     $$
-      \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2}(t = 0) = \mathbf{\vec{r}}_0
+      \mathbf{\vec{r}}(t = 0) = \mathbf{\vec{r}}_0
     $$
     :::
   :::
@@ -193,9 +193,9 @@ $$
 
   :::div{.text-center}
     Initial position
-    :::div{.view-transition-initial-position.mt--2}
+    :::div{.view-transition-initial-position}
     $$
-      \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2}(t = 0) = \mathbf{\vec{r}}_0
+      \mathbf{\vec{r}}(t = 0) = \mathbf{\vec{r}}_0
     $$
     :::
   :::
@@ -211,7 +211,7 @@ $$
 :::
 
 :::div{.flex.justify-between.items-center.mt--2}
-  :::div{v-motion :initial="{x: 200, scale: 1}" :click-3="{x: 0, scale: 0.75}" .text-10}
+  :::div{v-motion :initial="{x: 200, scale: 1}" :click-4="{x: 0, scale: 0.75}" .text-10}
     $$ {hide|1|2|all}{class:''}
     \begin{aligned}
     \mathbf{\vec{r}}_{i + 1} &= \mathbf{\vec{r}}_i + \mathbf{\vec{v}}_i \Delta t \\
@@ -306,9 +306,9 @@ $$
 
   :::div{.text-center}
     Initial position
-    :::div{.view-transition-initial-position.mt--2}
+    :::div{.view-transition-initial-position}
     $$
-      \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2}(t = 0) = \mathbf{\vec{r}}_0
+      \mathbf{\vec{r}}(t = 0) = \mathbf{\vec{r}}_0
     $$
     :::
   :::
@@ -334,7 +334,7 @@ $$
   $$
   :::
 
-  :::div{v-after v-click.hide .col-start-1.row-start-1}
+  :::div{v-click="[1, 2]" .col-start-1.row-start-1}
   $$
     \begin{aligned}
     \mathbf{\vec{r}}_{i + 1} &= \mathbf{\vec{r}}_i + \mathbf{\vec{v}}_{i+1} \Delta t \\
@@ -343,7 +343,7 @@ $$
   $$
   :::
 
-  :::div{v-after .col-start-1.row-start-1}
+  :::div{v-click="2" .col-start-1.row-start-1}
   $$
     \begin{aligned}
     \mathbf{\vec{v}}_{i + 1} &= \mathbf{\vec{v}}_i + \mathbf{\vec{a}}_i \Delta t \\
@@ -353,7 +353,7 @@ $$
   :::
 ::
 
-::div{v-click v-motion :initial="{x: 500}" :enter="{x: 0}" .absolute.right-10.bottom-18.text-15.line-height-14.text-center}
+::div{v-click="3" v-motion :initial="{x: 500}" :enter="{x: 0}" .absolute.right-10.bottom-18.text-15.line-height-14.text-center}
 **Symplectic** \
 Euler!
 ::
@@ -408,9 +408,9 @@ title: More 2-bodies
 
     :::div{.text-center}
       Initial position
-      :::div{.view-transition-initial-position.mt--2}
+      :::div{.view-transition-initial-position}
       $$
-        \frac{\mathrm{d}^2 \mathbf{\vec{r}}}{\mathrm{d}t^2}(t = 0) = \mathbf{\vec{r}}_0
+        \mathbf{\vec{r}}(t = 0) = \mathbf{\vec{r}}_0
       $$
       :::
     :::
@@ -489,4 +489,14 @@ title: More 2-bodies
   Rackauckas, Christopher, and Qing Nie. “DifferentialEquations.Jl–a Performant and Feature-Rich Ecosystem for Solving Differential Equations in Julia.” Journal of Open Research Software 5, no. 1 (2017).
 
   Tom Breloff. Plots.Jl. V. Plots-v1.41.10. With Daniel Schwabeneder, Michael Krabbe Borregaard, Simon Christ, et al. Zenodo, released December 1, 2026. https://doi.org/10.5281/ZENODO.4725317.
+:::
+
+---
+
+:::div{.flex.flex-wrap.justify-around.mt--4}
+
+<img width="375" src="./assets/figures/chaos-1.gif">
+<img width="375" src="./assets/figures/chaos-2.gif">
+<img width="375" src="./assets/figures/chaos-3.gif">
+
 :::
