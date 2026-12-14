@@ -34,3 +34,12 @@ All in all, once `simulate.jl` is run, a directory will look like this (note all
         └── velocity.csv  # in km/s
 ```
 Both `position.csv` and `velocity.csv` have one column for each coordinate and one row for each timestep. Each `position.csv` and `velocity.csv` will have the same number of rows as `time.csv`. After running `plot.jl`, plots will be generated as sister files to `config.yaml`. See the `examples` directory for examples.
+
+### Presentation
+
+A presentation about the code, presented in PHYS 205, is under the `presentation/` directory. To look at the interactive version, please download [slidev](https://sli.dev), `cd` into the `presentation/` directory, and run:
+```bash
+$ slidev
+```
+
+It will host a page locally on your computer. A non-interactive version is at slides.pdf.
