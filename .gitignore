@@ -1,2 +1,4 @@
 simulations
 node_modules
+private
+.vite
